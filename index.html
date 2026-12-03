@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeskiBit — Digital Products &amp; Private Consulting for Modern Humans</title>
+  <meta name="description" content="VeskiBit — Digital Products &amp; Private Consulting for Modern Humans. Website under development. Telegram: @veskibit." />
+  <link rel="canonical" href="https://veskibit.ee/" />
+  <meta name="theme-color" content="#0D1622" />
+
+  <!-- Favicons -->
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png" />
+  <link rel="icon" href="./favicon.ico" sizes="any" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+
+  <!-- OpenGraph / Social Link Preview (Telegram, LinkedIn, WhatsApp) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://veskibit.github.io/" />
+  <meta property="og:site_name" content="VeskiBit" />
+  <meta property="og:title" content="VeskiBit — Digital Products &amp; Private Consulting for Modern Humans" />
+  <meta property="og:description" content="Digital products and private business &amp; process consulting for individuals and small businesses. Telegram: @veskibit." />
+  <meta property="og:image" content="https://veskibit.github.io/og-image-v3.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Typography (Latin + Estonian Õ Ä Ö Ü + Spanish + Cyrillic) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --midnight: #0D1622;
+      --midnight-deep: #080E16;
+      --surface: rgba(20, 32, 49, 0.58);
+      --brass: #C69952;
+      --brass-soft: rgba(198, 153, 82, 0.14);
+      --brass-border: rgba(198, 153, 82, 0.34);
+      --ivory: #F6F5F0;
+      --muted: #9BA6B5;
+      --hairline: rgba(246, 245, 240, 0.09);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      min-height: 100%;
+      background-color: var(--midnight);
+      color: var(--ivory);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    body {
+      position: relative;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(ellipse 75% 55% at 50% -10%, rgba(198, 153, 82, 0.12), transparent 62%),
+        radial-gradient(ellipse 60% 50% at 85% 95%, rgba(25, 44, 70, 0.65), transparent 65%),
+        linear-gradient(180deg, #0D1622 0%, #0A111B 100%);
+    }
+
+    .grid-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(246, 245, 240, 0.028) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(246, 245, 240, 0.028) 1px, transparent 1px);
+      background-size: 72px 72px;
+      mask-image: radial-gradient(circle at 50% 35%, black 20%, transparent 82%);
+      -webkit-mask-image: radial-gradient(circle at 50% 35%, black 20%, transparent 82%);
+      z-index: 0;
+    }
+
+    .shell {
+      position: relative;
+      z-index: 1;
+      max-width: 1040px;
+      min-height: 100vh;
+      margin: 0 auto;
+      padding: 28px 24px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 48px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 13px;
+      text-decoration: none;
+      color: var(--ivory);
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .brand:hover .brand-mark {
+      transform: rotate(90deg);
+    }
+
+    .brand-wordmark {
+      font-family: 'Plus Jakarta Sans', 'Avenir Next', -apple-system, sans-serif;
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      line-height: 1;
+    }
+
+    .lang-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 10px;
+      background: rgba(246, 245, 240, 0.04);
+      border: 1px solid var(--hairline);
+    }
+
+    .lang-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      padding: 6px 11px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: color 0.18s ease, background-color 0.18s ease;
+    }
+
+    .lang-btn:hover { color: var(--ivory); }
+
+    .lang-btn.active {
+      background: var(--brass);
+      color: var(--midnight);
+      font-weight: 600;
+    }
+
+    main {
+      display: flex;
+      flex-direction: column;
+      gap: 44px;
+      padding: 12px 0;
+    }
+
+    .hero { max-width: 760px; }
+
+    .status-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--brass-soft);
+      border: 1px solid var(--brass-border);
+      color: var(--brass);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--brass);
+      box-shadow: 0 0 0 0 rgba(198, 153, 82, 0.6);
+      animation: pulse 2.4s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(198, 153, 82, 0.55); }
+      70% { box-shadow: 0 0 0 8px rgba(198, 153, 82, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(198, 153, 82, 0); }
+    }
+
+    .eyebrow-link {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.18s ease;
+    }
+
+    .eyebrow-link:hover { color: var(--brass); }
+
+    h1 {
+      font-family: 'Plus Jakarta Sans', 'Avenir Next', -apple-system, sans-serif;
+      font-size: clamp(32px, 5vw, 54px);
+      font-weight: 600;
+      letter-spacing: -0.028em;
+      line-height: 1.12;
+      color: var(--ivory);
+    }
+
+    .lead {
+      margin-top: 22px;
+      font-size: clamp(15.5px, 1.8vw, 18px);
+      line-height: 1.68;
+      color: #C2CBD6;
+      max-width: 660px;
+    }
+
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .pillar {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: 14px;
+      padding: 24px 22px;
+      backdrop-filter: blur(8px);
+      transition: border-color 0.22s ease, transform 0.22s ease;
+    }
+
+    .pillar:hover {
+      border-color: var(--brass-border);
+      transform: translateY(-2px);
+    }
+
+    .pillar-idx {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      color: var(--brass);
+      margin-bottom: 12px;
+    }
+
+    .pillar h2 {
+      font-family: 'Plus Jakarta Sans', 'Avenir Next', sans-serif;
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--ivory);
+      margin-bottom: 10px;
+    }
+
+    .pillar p {
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+
+    .contact-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 22px 26px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(198, 153, 82, 0.09) 0%, rgba(20, 32, 49, 0.55) 100%);
+      border: 1px solid var(--brass-border);
+    }
+
+    .contact-label {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .contact-note {
+      font-size: 15px;
+      color: var(--ivory);
+      font-weight: 500;
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 11px 20px;
+      border-radius: 10px;
+      background: var(--brass);
+      color: var(--midnight);
+      text-decoration: none;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13.5px;
+      font-weight: 600;
+      transition: transform 0.16s ease, filter 0.16s ease;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.07);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 11px 18px;
+      border-radius: 10px;
+      background: rgba(246, 245, 240, 0.05);
+      border: 1px solid var(--brass-border);
+      color: var(--ivory);
+      text-decoration: none;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13.5px;
+      font-weight: 500;
+      transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.16s ease;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(198, 153, 82, 0.14);
+      border-color: var(--brass);
+      transform: translateY(-1px);
+    }
+
+    footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 20px;
+      border-top: 1px solid var(--hairline);
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .footer-mono {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+    }
+
+    .footer-mono a {
+      color: var(--brass);
+      text-decoration: none;
+    }
+
+    .footer-mono a:hover { text-decoration: underline; }
+
+    @media (max-width: 820px) {
+      .pillars { grid-template-columns: 1fr; }
+      .shell { padding: 22px 18px 28px; gap: 36px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="grid-bg" aria-hidden="true"></div>
+
+  <div class="shell">
+    <header>
+      <a href="#top" class="brand" aria-label="VeskiBit">
+        <svg class="brand-mark" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+          <polygon points="73,71 73,43 62,32 77,17 102,42" fill="#C69952"/>
+          <polygon points="73,71 73,43 62,32 77,17 102,42" fill="#C69952" transform="rotate(90 60 60)"/>
+          <polygon points="73,71 73,43 62,32 77,17 102,42" fill="#C69952" transform="rotate(180 60 60)"/>
+          <polygon points="73,71 73,43 62,32 77,17 102,42" fill="#C69952" transform="rotate(270 60 60)"/>
+        </svg>
+        <span class="brand-wordmark">VeskiBit</span>
+      </a>
+
+      <nav class="lang-nav" aria-label="Language selector">
+        <button class="lang-btn" data-lang="en" type="button">EN</button>
+        <button class="lang-btn" data-lang="et" type="button">ET</button>
+        <button class="lang-btn" data-lang="es" type="button">ES</button>
+        <button class="lang-btn" data-lang="ru" type="button">RU</button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="status-row">
+          <span class="status-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span data-i18n="status">Website Under Development</span>
+          </span>
+          <a class="eyebrow-link" href="https://t.me/veskibit" target="_blank" rel="noopener noreferrer">
+            TELEGRAM · @veskibit
+          </a>
+        </div>
+
+        <h1 data-i18n="headline">Digital Products &amp; Private Consulting for Modern Humans.</h1>
+        <p class="lead" data-i18n="lead">
+          Our new website is currently under development. VeskiBit creates focused digital products and provides private consulting in business organization and operational processes for individuals and small businesses.
+        </p>
+      </section>
+
+      <section class="pillars" aria-label="Core Services">
+        <article class="pillar">
+          <div class="pillar-idx">01</div>
+          <h2 data-i18n="p1Title">Digital Products</h2>
+          <p data-i18n="p1Text">Design and development of proprietary and bespoke digital tools, applications, and reliable software systems.</p>
+        </article>
+
+        <article class="pillar">
+          <div class="pillar-idx">02</div>
+          <h2 data-i18n="p2Title">Private Consulting</h2>
+          <p data-i18n="p2Text">Confidential, personal advisory tailored to private individuals, founders, and legal entities.</p>
+        </article>
+
+        <article class="pillar">
+          <div class="pillar-idx">03</div>
+          <h2 data-i18n="p3Title">Business &amp; Processes</h2>
+          <p data-i18n="p3Text">Structuring company operations, practical workflows, and clear, sustainable business processes.</p>
+        </article>
+      </section>
+
+      <section class="contact-strip">
+        <div>
+          <div class="contact-label" data-i18n="contactLabel">Inquiries &amp; Direct Contact</div>
+          <div class="contact-note" data-i18n="contactNote">Open for digital product collaborations and private consulting inquiries.</div>
+        </div>
+        <div class="contact-actions">
+          <a class="btn-primary" href="https://t.me/veskibit" target="_blank" rel="noopener noreferrer">
+            <span>Telegram @veskibit</span>
+          </a>
+          <a class="btn-secondary" href="mailto:veskibit@pm.me">
+            <span>veskibit@pm.me</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div data-i18n="footerLegal">© 2026 VeskiBit · veskibit@pm.me</div>
+      <div class="footer-mono">
+        veskibit.ee · <a href="https://t.me/veskibit" target="_blank" rel="noopener noreferrer">@veskibit</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const TRANSLATIONS = {
+      en: {
+        title: 'VeskiBit — Digital Products & Private Consulting for Modern Humans',
+        status: 'Website Under Development',
+        headline: 'Digital Products & Private Consulting for Modern Humans.',
+        lead: 'Our new website is currently under development. VeskiBit creates focused digital products and provides private consulting in business organization and operational processes for individuals and small businesses.',
+        p1Title: 'Digital Products',
+        p1Text: 'Design and development of proprietary and bespoke digital tools, applications, and reliable software systems.',
+        p2Title: 'Private Consulting',
+        p2Text: 'Confidential, personal advisory tailored to private individuals, founders, and legal entities.',
+        p3Title: 'Business & Processes',
+        p3Text: 'Structuring company operations, practical workflows, and clear, sustainable business processes.',
+        contactLabel: 'Inquiries & Direct Contact',
+        contactNote: 'Open for digital product collaborations and private consulting inquiries.',
+        footerLegal: '© 2026 VeskiBit · veskibit@pm.me'
+      },
+      et: {
+        title: 'VeskiBit — Veebileht on arendamisel',
+        status: 'Veebileht on arendamisel',
+        headline: 'Digitooted ja privaatne nõustamine kaasaegsele inimesele.',
+        lead: 'Meie uus veebileht on hetkel valmimisel. VeskiBit loob digitooteid ning pakub privaatset nõustamist ettevõtluse korraldamise ja äriprotsesside vallas eraisikutele ja väikeettevõtetele.',
+        p1Title: 'Digitooted',
+        p1Text: 'Omatoodete, rätsepatarkvara ja töökindlate digitaalsete süsteemide kavandamine ning arendamine.',
+        p2Title: 'Privaatne nõustamine',
+        p2Text: 'Konfidentsiaalne personaalne konsultatsioon eraisikutele, ettevõtjatele ja juriidilistele isikutele.',
+        p3Title: 'Ärikorraldus ja protsessid',
+        p3Text: 'Ettevõtte igapäevase tegevuse, töövoogude ja selgete äriprotsesside praktiline ülesehitus.',
+        contactLabel: 'Päringud ja otsekontakt',
+        contactNote: 'Avatud digiprojektide ja privaatse ärinõustamise päringutele.',
+        footerLegal: '© 2026 VeskiBit · veskibit@pm.me'
+      },
+      es: {
+        title: 'VeskiBit — Sitio web en desarrollo',
+        status: 'Sitio web en desarrollo',
+        headline: 'Productos digitales y consultoría privada para personas modernas.',
+        lead: 'Nuestro nuevo sitio web se encuentra actualmente en desarrollo. VeskiBit crea productos digitales propios y a medida, y ofrece consultoría privada en organización empresarial y procesos de negocio para particulares y pequeñas empresas.',
+        p1Title: 'Productos digitales',
+        p1Text: 'Diseño y desarrollo de productos digitales, aplicaciones y sistemas tecnológicos sólidos y prácticos.',
+        p2Title: 'Consultoría privada',
+        p2Text: 'Asesoramiento discreto y cercano para personas físicas, emprendedores y pequeñas empresas.',
+        p3Title: 'Negocio y procesos',
+        p3Text: 'Organización operativa, flujos de trabajo claros y procesos empresariales sostenibles.',
+        contactLabel: 'Consultas y contacto directo',
+        contactNote: 'Disponible para proyectos digitales y consultas privadas.',
+        footerLegal: '© 2026 VeskiBit · veskibit@pm.me'
+      },
+      ru: {
+        title: 'VeskiBit — Сайт в разработке',
+        status: 'Сайт в разработке',
+        headline: 'Цифровые продукты и приватный консалтинг для современных людей.',
+        lead: 'Наш новый сайт сейчас находится в разработке. VeskiBit создаёт цифровые продукты и оказывает услуги приватного консалтинга для частных лиц и малого бизнеса в сфере организации дела и бизнес-процессов.',
+        p1Title: 'Цифровые продукты',
+        p1Text: 'Проектирование и разработка собственных и заказных цифровых продуктов, сервисов и надёжных систем.',
+        p2Title: 'Приватный консалтинг',
+        p2Text: 'Конфиденциальное персональное сопровождение физических лиц, предпринимателей и юридических лиц.',
+        p3Title: 'Бизнес и процессы',
+        p3Text: 'Выстраивание понятной структуры компании, рабочих процессов и устойчивой операционной модели.',
+        contactLabel: 'Запросы и прямая связь',
+        contactNote: 'Открыты для обсуждения цифровых проектов и частного консалтинга.',
+        footerLegal: '© 2026 VeskiBit · veskibit@pm.me'
+      }
+    };
+
+    const SUPPORTED = ['en', 'et', 'es', 'ru'];
+
+    function detectInitialLang() {
+      const params = new URLSearchParams(window.location.search);
+      const queryLang = (params.get('lang') || '').toLowerCase();
+      if (SUPPORTED.includes(queryLang)) return queryLang;
+
+      try {
+        const saved = localStorage.getItem('veskibit_lang');
+        if (saved && SUPPORTED.includes(saved)) return saved;
+      } catch (_) {}
+
+      const navLangs = navigator.languages || [navigator.language || 'en'];
+      for (const raw of navLangs) {
+        const code = String(raw).toLowerCase().slice(0, 2);
+        if (SUPPORTED.includes(code)) return code;
+      }
+      return 'en';
+    }
+
+    function applyLanguage(lang, persist = true) {
+      const code = SUPPORTED.includes(lang) ? lang : 'en';
+      const dict = TRANSLATIONS[code];
+      document.documentElement.lang = code;
+      document.title = dict.title;
+
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+
+      document.querySelectorAll('.lang-btn').forEach((btn) => {
+        const active = btn.getAttribute('data-lang') === code;
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+
+      if (persist) {
+        try { localStorage.setItem('veskibit_lang', code); } catch (_) {}
+      }
+    }
+
+    document.querySelectorAll('.lang-btn').forEach((btn) => {
+      btn.addEventListener('click', () => applyLanguage(btn.getAttribute('data-lang'), true));
+    });
+
+    applyLanguage(detectInitialLang(), false);
+  </script>
+</body>
+</html>
